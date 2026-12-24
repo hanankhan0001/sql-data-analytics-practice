@@ -18,7 +18,7 @@ ALTER COLUMN Admission_Date TYPE DATE USING to_date(Admission_Date, 'DD-MM-YYYY'
 
 ALTER TABLE Hospital
 ALTER COLUMN Discharge_date TYPE DATE USING to_date(Discharge_date, 'DD-MM-YYYY');
-select * from Hospital
+select * from Hospital;
 
 --1.Total Number of Patients
 -- Write an SQL query to find the total number of patients across all hospitals.
@@ -51,9 +51,10 @@ order by Most_expenses desc
 limit 1;
 -- 5.Daily Average Medical Expenses
 -- Calculate the average medical expenses per day for each hospital.
+-- (NULLIF avoids a division-by-zero error; same-day stays are left out of the average)
 
 select hospital_name,   
-round(avg(medical_expenses / (Discharge_date - Admission_date)),2) as expense_per_day
+round(avg(medical_expenses / nullif(Discharge_date - Admission_date, 0)),2) as expense_per_day
 from Hospital
 group by hospital_name;
 

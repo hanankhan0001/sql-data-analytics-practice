@@ -1,10 +1,15 @@
 -- Online Bookstore: practice project (PostgreSQL)
 -- Three tables: Books, Customers, Orders (500 rows each, sample data from the course; CSV files are not included)
 
-CREATE DATABASE OnlineBookstore;
+-- Run this line once on its own, then connect to the new database before running the rest
+-- CREATE DATABASE OnlineBookstore;
+
+-- Drop old tables first (Orders goes first because it references the other two)
+DROP TABLE IF EXISTS Orders;
+DROP TABLE IF EXISTS Customers;
+DROP TABLE IF EXISTS Books;
 
 -- Create tables
-DROP TABLE IF EXISTS Books;
 CREATE TABLE Books (
     Book_ID SERIAL PRIMARY KEY,
     Title VARCHAR(100),
@@ -14,7 +19,6 @@ CREATE TABLE Books (
     Price NUMERIC(10, 2),
     Stock INT
 );
-DROP TABLE IF EXISTS customers;
 CREATE TABLE Customers (
     Customer_ID SERIAL PRIMARY KEY,
     Name VARCHAR(100),
@@ -23,7 +27,6 @@ CREATE TABLE Customers (
     City VARCHAR(50),
     Country VARCHAR(150)
 );
-DROP TABLE IF EXISTS orders;
 CREATE TABLE Orders (
     Order_ID SERIAL PRIMARY KEY,
     Customer_ID INT REFERENCES Customers(Customer_ID),
